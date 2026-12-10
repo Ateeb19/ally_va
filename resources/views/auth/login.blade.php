@@ -50,7 +50,8 @@
                             <input type="hidden" name="form_type" value="direct_login">
 
                             {{-- reCAPTCHA token --}}
-                            <input type="hidden" name="g-recaptcha-response" id="direct-login-recaptcha">
+                            <!-- <input type="hidden" name="g-recaptcha-response" id="direct-login-recaptcha"> -->
+                             <div class="mb-3 col-md-6 offset-md-4"><div id="direct-login-recaptcha-box"></div></div>
 
                             <div class="row mb-0">
                                 <div class="col-md-8 offset-md-4">
@@ -68,8 +69,9 @@
                                 </div>
                             </div>
                         </form>
+                        @error('captcha') <div class="text-danger mb-2">{{ $message }}</div> @enderror
 
-                        <script>
+                        <!-- <script>
                             document.getElementById("directLoginForm").addEventListener("submit", function (e) {
                                 e.preventDefault();
 
@@ -84,7 +86,7 @@
                                         e.target.submit();
                                     });
                             });
-                        </script>
+                        </script> -->
                     </div>
                 </div>
             </div>

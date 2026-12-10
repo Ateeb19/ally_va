@@ -165,7 +165,8 @@
                       @endif
                     </div>
 
-                    <input type="hidden" name="g-recaptcha-response" id="login-recaptcha">
+                    <!-- <input type="hidden" name="g-recaptcha-response" id="login-recaptcha"> -->
+                     <div class="my-2 d-flex justify-content-center"><div id="login-recaptcha-box"></div></div>
 
                   </div>
                   <!-- <button type="submit" class="btn btn-dark w-100">
@@ -196,7 +197,7 @@
          alt="Processing your request">
 </button>
                 </form>
-<script>
+<!-- <script>
 document.getElementById("loginForm").addEventListener("submit", function(e) {
     e.preventDefault();
 
@@ -210,7 +211,7 @@ document.getElementById("loginForm").addEventListener("submit", function(e) {
             e.target.submit();
         });
 });
-</script>
+</script> -->
                 <!-- <script>
 document.getElementById("loginForm").addEventListener("submit", function(e) {
     e.preventDefault();

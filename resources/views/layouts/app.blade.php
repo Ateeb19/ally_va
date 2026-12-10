@@ -9,45 +9,45 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Ally Virtual Assistant | Your Remote Business Partner')</title>
     @php
-        $hideSeoRoutes = request()->is(
-            'dashboard',
-            'admin/*',
-            'user/*/edit',
-            'user/taskhistory/*',
-            'password/reset',
-            'password/*'
-        );
+    $hideSeoRoutes = request()->is(
+    'dashboard',
+    'admin/*',
+    'user/*/edit',
+    'user/taskhistory/*',
+    'password/reset',
+    'password/*'
+    );
     @endphp
 
     @if(!$hideSeoRoutes)
 
 
-        <meta name="description"
-            content="@yield('meta_description', 'Ally VA is your dedicated virtual assistant, streamlining administrative tasks to boost productivity and improve business efficiency.')">
+    <meta name="description"
+        content="@yield('meta_description', 'Ally VA is your dedicated virtual assistant, streamlining administrative tasks to boost productivity and improve business efficiency.')">
 
-        <meta name="keywords"
-            content="@yield('meta_keywords', 'Virtual Assistant services, Executive VA, professional admin support, business productivity, outsource tasks')">
+    <meta name="keywords"
+        content="@yield('meta_keywords', 'Virtual Assistant services, Executive VA, professional admin support, business productivity, outsource tasks')">
 
 
-        <link rel="canonical" href="@yield('canonical', url()->current())">
+    <link rel="canonical" href="@yield('canonical', url()->current())">
 
-        {{-- Open Graph --}}
-        <meta property="og:url" content="@yield('og_url', url()->current())">
-        <meta property="og:title" content="@yield('og_title', config('app.name'))">
-        <meta property="og:description" content="@yield('og_description', 'Default description')">
-        <meta property="og:image" content="@yield('og_image', asset('default-og.png'))">
-        <meta property="og:type" content="@yield('og_type', 'website')">
+    {{-- Open Graph --}}
+    <meta property="og:url" content="@yield('og_url', url()->current())">
+    <meta property="og:title" content="@yield('og_title', config('app.name'))">
+    <meta property="og:description" content="@yield('og_description', 'Default description')">
+    <meta property="og:image" content="@yield('og_image', asset('default-og.png'))">
+    <meta property="og:type" content="@yield('og_type', 'website')">
 
-        {{-- Twitter --}}
-        <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="@yield('og_title', config('app.name'))">
-        <meta name="twitter:description" content="@yield('og_description', 'Default description')">
-        <meta name="twitter:image" content="@yield('og_image', asset('default-og.png'))">
-        <!-- <title>Ally Virtual Assistant | Your Remote Business Partner</title> -->
-        <!-- <link rel="icon" type="image/png" href="images/ally-va-favicon.png" /> -->
+    {{-- Twitter --}}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('og_title', config('app.name'))">
+    <meta name="twitter:description" content="@yield('og_description', 'Default description')">
+    <meta name="twitter:image" content="@yield('og_image', asset('default-og.png'))">
+    <!-- <title>Ally Virtual Assistant | Your Remote Business Partner</title> -->
+    <!-- <link rel="icon" type="image/png" href="images/ally-va-favicon.png" /> -->
 
-        {{-- Schema --}}
-        @yield('schema')
+    {{-- Schema --}}
+    @yield('schema')
     @endif
 
 
@@ -101,63 +101,65 @@
 
     @if(!$hideSeoRoutes)
 
-        <!-- Google tag (gtag.js) -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-JB7QMCDMDR"></script>
-        <script>
-            window.dataLayer = window.dataLayer || [];
-            function gtag() {
-                dataLayer.push(arguments);
-            }
-            gtag("js", new Date());
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JB7QMCDMDR"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
 
-            gtag("config", "G-JB7QMCDMDR");
-        </script>
-        <!--End of  Google tag-->
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag("js", new Date());
 
-        <!--Start of  Microsoft Clarity-->
-        <script type="text/javascript">
-            (function (c, l, a, r, i, t, y) {
-                c[a] =
-                    c[a] ||
-                    function () {
-                        (c[a].q = c[a].q || []).push(arguments);
-                    };
-                t = l.createElement(r);
-                t.async = 1;
-                t.src = "https://www.clarity.ms/tag/" + i;
-                y = l.getElementsByTagName(r)[0];
-                y.parentNode.insertBefore(t, y);
-            })(window, document, "clarity", "script", "ux829rzmaq");
-        </script>
-        <!--End of  Microsoft Clarity-->
+        gtag("config", "G-JB7QMCDMDR");
+    </script>
+    <!--End of  Google tag-->
 
-        <!--Start of Tawk.to Script-->
-        <script type="text/javascript">
-            var Tawk_API = Tawk_API || {},
-                Tawk_LoadStart = new Date();
-            (function () {
-                var s1 = document.createElement("script"),
-                    s0 = document.getElementsByTagName("script")[0];
-                s1.async = true;
-                s1.src = "https://embed.tawk.to/695d0bc31b9b1e197b60fefd/1je9nbtr1";
-                s1.charset = "UTF-8";
-                s1.setAttribute("crossorigin", "*");
-                s0.parentNode.insertBefore(s1, s0);
-            })();
-        </script>
-        <!--End of Tawk.to Script-->
+    <!--Start of  Microsoft Clarity-->
+    <script type="text/javascript">
+        (function(c, l, a, r, i, t, y) {
+            c[a] =
+                c[a] ||
+                function() {
+                    (c[a].q = c[a].q || []).push(arguments);
+                };
+            t = l.createElement(r);
+            t.async = 1;
+            t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0];
+            y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "ux829rzmaq");
+    </script>
+    <!--End of  Microsoft Clarity-->
 
-        <!--Start of  Agile CRM-->
-        <script id="_agile_min_js" async type="text/javascript"
-            src="https://callarup.agilecrm.com/stats/min/agile-min.js"> </script>
-        <script type="text/javascript">
-            var Agile_API = Agile_API || {}; Agile_API.on_after_load = function () {
-                _agile.set_account('q7vjc8ot4legj09a43un6m2fhi', 'callarup', false);
-                _agile.track_page_view();
-                _agile_execute_web_rules();
-            };
-        </script>
-        <!--End of  Agile CRM-->
+    <!--Start of Tawk.to Script-->
+    <script type="text/javascript">
+        var Tawk_API = Tawk_API || {},
+            Tawk_LoadStart = new Date();
+        (function() {
+            var s1 = document.createElement("script"),
+                s0 = document.getElementsByTagName("script")[0];
+            s1.async = true;
+            s1.src = "https://embed.tawk.to/695d0bc31b9b1e197b60fefd/1je9nbtr1";
+            s1.charset = "UTF-8";
+            s1.setAttribute("crossorigin", "*");
+            s0.parentNode.insertBefore(s1, s0);
+        })();
+    </script>
+    <!--End of Tawk.to Script-->
+
+    <!--Start of  Agile CRM-->
+    <script id="_agile_min_js" async type="text/javascript"
+        src="https://callarup.agilecrm.com/stats/min/agile-min.js"> </script>
+    <script type="text/javascript">
+        var Agile_API = Agile_API || {};
+        Agile_API.on_after_load = function() {
+            _agile.set_account('q7vjc8ot4legj09a43un6m2fhi', 'callarup', false);
+            _agile.track_page_view();
+            _agile_execute_web_rules();
+        };
+    </script>
+    <!--End of  Agile CRM-->
     @endif
 
 
@@ -172,37 +174,37 @@
             @yield('content')
         </main>
         @php
-            use App\Models\Blog;
+        use App\Models\Blog;
         @endphp
         @if(
-                request()->is('/') ||
-                request()->is('about') ||
-                request()->is('services') ||
-                request()->is('pricing') ||
-                request()->is('insights') ||
-                request()->is('contact') ||
-                request()->is('website-development') ||
-                request()->is('administrative-support') ||
-                request()->is('operations-oversight') ||
-                request()->is('ecommerce-services') ||
-                request()->is('crm-bookkeeping') ||
-                request()->is('social-media-management') ||
-                request()->is('essential-seo') ||
-                request()->is('graphic-design') ||
-                request()->is('it-solutions') ||
-                request()->is('privacy') ||
-                request()->is('login') ||
-                request()->is('register') ||
-                request()->is('inquerySave') ||
-                request()->is('blogs/*') ||
-                request()->is('password/reset') ||
-                request()->is('password/reset/*') ||
-                (
-                    request()->segment(1) &&
-                    Blog::where('slug', request()->segment(1))->exists()
-                )
-            )
-            @include('layouts.footer')
+        request()->is('/') ||
+        request()->is('about') ||
+        request()->is('services') ||
+        request()->is('pricing') ||
+        request()->is('insights') ||
+        request()->is('contact') ||
+        request()->is('website-development') ||
+        request()->is('administrative-support') ||
+        request()->is('operations-oversight') ||
+        request()->is('ecommerce-services') ||
+        request()->is('crm-bookkeeping') ||
+        request()->is('social-media-management') ||
+        request()->is('essential-seo') ||
+        request()->is('graphic-design') ||
+        request()->is('it-solutions') ||
+        request()->is('privacy') ||
+        request()->is('login') ||
+        request()->is('register') ||
+        request()->is('inquerySave') ||
+        request()->is('blogs/*') ||
+        request()->is('password/reset') ||
+        request()->is('password/reset/*') ||
+        (
+        request()->segment(1) &&
+        Blog::where('slug', request()->segment(1))->exists()
+        )
+        )
+        @include('layouts.footer')
         @endif
 
     </div>
@@ -253,22 +255,22 @@
     </script>
  -->
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
+    document.addEventListener("DOMContentLoaded", function () {
 
-            @if (
-                    $errors->any() &&
-                    Auth::guest() &&
-                    !Request::is('password/reset') &&
-                    !Request::is('password/reset/*') &&
-                    !Request::is('dashboard') &&
-                    !Request::is('dashboard/*')
-                )
-                let authModal = new bootstrap.Modal(document.getElementById('authModal'));
-                authModal.show();
-            @endif
+        @if(
+            $errors->any() &&
+            Auth::guest() &&
+            !Request::is('password/reset') &&
+            !Request::is('password/reset/*') &&
+            !Request::is('dashboard') &&
+            !Request::is('dashboard/*')
+        )
+            let authModal = new bootstrap.Modal(document.getElementById('authModal'));
+            authModal.show();
+        @endif
 
-});
-    </script>
+    });
+</script>
 
 
     <!-- <script>
@@ -304,9 +306,15 @@ document.addEventListener("DOMContentLoaded", function () {
                 prevEl: ".button-prev", // <- FIXED
             },
             breakpoints: {
-                0: { slidesPerView: 1 },
-                768: { slidesPerView: 2 },
-                992: { slidesPerView: 3 },
+                0: {
+                    slidesPerView: 1
+                },
+                768: {
+                    slidesPerView: 2
+                },
+                992: {
+                    slidesPerView: 3
+                },
             },
         });
     </script>
@@ -329,7 +337,7 @@ document.addEventListener("DOMContentLoaded", function () {
         // Form Validation
         document
             .getElementById("signupForm")
-            .addEventListener("submit", function (e) {
+            .addEventListener("submit", function(e) {
 
 
                 const pass = document.getElementById("signupPassword").value;
@@ -356,14 +364,18 @@ document.addEventListener("DOMContentLoaded", function () {
                 range.style.setProperty("--value", value + "%");
 
                 @if(isset($userHour))
-                    @if(isset($userHour->hour_price))
-                        const hourPrice = {{ $userHour->hour_price }};
-                    @else
-                        const hourPrice = 9;
-                    @endif
+                @if(isset($userHour -> hour_price))
+                const hourPrice = {
+                    {
+                        $userHour -> hour_price
+                    }
+                };
                 @else
-                        const hourPrice = 9; // fallback if not available
-                    @endif
+                const hourPrice = 9;
+                @endif
+                @else
+                const hourPrice = 9; // fallback if not available
+                @endif
                 // Example price calculation (15 USD/hr)
                 const total = range.value * hourPrice;
                 priceEl.textContent = "$" + total;
@@ -374,7 +386,17 @@ document.addEventListener("DOMContentLoaded", function () {
             updateRangeBackground();
         }
     </script>
-
+    <script>
+        function renderLoginCaptchas() {
+            ['login-recaptcha-box', 'direct-login-recaptcha-box'].forEach(function(id) {
+                var el = document.getElementById(id);
+                if (el) grecaptcha.render(el, {
+                    sitekey: "{{ config('recaptcha.v2_site_key') }}"
+                });
+            });
+        }
+    </script>
+    <script src="https://www.google.com/recaptcha/api.js?render={{ config('recaptcha.site_key') }}&onload=renderLoginCaptchas"></script>
     <script src="https://www.google.com/recaptcha/api.js?render={{ config('recaptcha.site_key') }}"></script>
     <!-- Global Loader -->
     <!-- <div id="globalLoader" style="
@@ -409,24 +431,24 @@ BEST WORKING VERSION FOR LARAVEL:
 Use sessionStorage to detect TAB close vs refresh
 ======================================================== -->
 
-   
+
     @if(auth()->check())
-        <script>
-            window.addEventListener("pagehide", function () {
+    <script>
+        window.addEventListener("pagehide", function() {
 
-                fetch("{{ route('auto.logout') }}", {
-                    method: "POST",
-                    headers: {
-                        "X-CSRF-TOKEN": document
-                            .querySelector('meta[name="csrf-token"]')
-                            .getAttribute("content"),
-                        "Content-Type": "application/json"
-                    },
-                    keepalive: true
-                });
-
+            fetch("{{ route('auto.logout') }}", {
+                method: "POST",
+                headers: {
+                    "X-CSRF-TOKEN": document
+                        .querySelector('meta[name="csrf-token"]')
+                        .getAttribute("content"),
+                    "Content-Type": "application/json"
+                },
+                keepalive: true
             });
-        </script>
+
+        });
+    </script>
     @endif
 </body>
 
@@ -435,54 +457,54 @@ Use sessionStorage to detect TAB close vs refresh
 {{-- <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm">
     <div class="container">
         <a class="navbar-brand" href="{{ url('/') }}">
-            {{ config('app.name', 'Laravel') }}
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+{{ config('app.name', 'Laravel') }}
+</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
+    <span class="navbar-toggler-icon"></span>
+</button>
 
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <!-- Left Side Of Navbar -->
-            <ul class="navbar-nav me-auto">
+<div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <!-- Left Side Of Navbar -->
+    <ul class="navbar-nav me-auto">
 
-            </ul>
+    </ul>
 
-            <!-- Right Side Of Navbar -->
-            <ul class="navbar-nav ms-auto">
-                <!-- Authentication Links -->
-                @guest
-                @if (Route::has('login'))
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('login') }}">{{ __('Login') }}</a>
-                </li>
-                @endif
+    <!-- Right Side Of Navbar -->
+    <ul class="navbar-nav ms-auto">
+        <!-- Authentication Links -->
+        @guest
+        @if (Route::has('login'))
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('login') }}">{{ __('Login') }}</a>
+        </li>
+        @endif
 
-                @if (Route::has('register'))
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('register') }}">{{ __('Register') }}</a>
-                </li>
-                @endif
-                @else
-                <li class="nav-item dropdown">
-                    <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button"
-                        data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
-                        {{ Auth::user()->name }}
-                    </a>
+        @if (Route::has('register'))
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('register') }}">{{ __('Register') }}</a>
+        </li>
+        @endif
+        @else
+        <li class="nav-item dropdown">
+            <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button"
+                data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
+                {{ Auth::user()->name }}
+            </a>
 
-                    <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-                        <a class="dropdown-item" href="{{ route('logout') }}" onclick="event.preventDefault();
+            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                <a class="dropdown-item" href="{{ route('logout') }}" onclick="event.preventDefault();
                                                      document.getElementById('logout-form').submit();">
-                            {{ __('Logout') }}
-                        </a>
+                    {{ __('Logout') }}
+                </a>
 
-                        <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                            @csrf
-                        </form>
-                    </div>
-                </li>
-                @endguest
-            </ul>
-        </div>
-    </div>
+                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                    @csrf
+                </form>
+            </div>
+        </li>
+        @endguest
+    </ul>
+</div>
+</div>
 </nav> --}}

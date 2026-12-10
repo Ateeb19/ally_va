@@ -25,4 +25,17 @@ class RecaptchaService
             && $response['action'] === $action
             && $response['score'] >= $minScore;
     }
+
+    public static function verifyCheckbox($token, $ip): bool
+{
+    if (!$token) return false;
+
+    $response = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
+        'secret'   => config('recaptcha.v2_secret_key'),
+        'response' => $token,
+        'remoteip' => $ip,
+    ])->json();
+
+    return ($response['success'] ?? false) === true;
+}
 }
