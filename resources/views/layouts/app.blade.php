@@ -386,17 +386,15 @@ document.addEventListener("DOMContentLoaded", function () {
             updateRangeBackground();
         }
     </script>
-    <script>
-        function renderLoginCaptchas() {
-            ['login-recaptcha-box', 'direct-login-recaptcha-box'].forEach(function(id) {
-                var el = document.getElementById(id);
-                if (el) grecaptcha.render(el, {
-                    sitekey: "{{ config('recaptcha.v2_site_key') }}"
-                });
-            });
-        }
+   <script>
+    function renderSignupCaptchas() {
+        ['signup-recaptcha-box', 'register-recaptcha-box'].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) grecaptcha.render(el, { sitekey: "{{ config('recaptcha.v2_site_key') }}" });
+        });
+    }
     </script>
-    <script src="https://www.google.com/recaptcha/api.js?render={{ config('recaptcha.site_key') }}&onload=renderLoginCaptchas"></script>
+    <script src="https://www.google.com/recaptcha/api.js?render={{ config('recaptcha.site_key') }}&onload=renderSignupCaptchas"></script>
     <script src="https://www.google.com/recaptcha/api.js?render={{ config('recaptcha.site_key') }}"></script>
     <!-- Global Loader -->
     <!-- <div id="globalLoader" style="

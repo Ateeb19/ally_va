@@ -61,38 +61,38 @@ class LoginController extends Controller
     protected function validateLogin(Request $request)
     {
         // First do Laravel's normal validation
-        // $request->validate([
-        //     $this->username() => 'required|string',
-        //     'password' => 'required|string',
-        // ]);
-
-        // // Then verify reCAPTCHA
-        // $verified = RecaptchaService::verify(
-        //     $request->input('g-recaptcha-response'),
-        //     'login',
-        //     $request->ip(),
-        //     0.7
-        // );
-
-        // if (!$verified) {
-        //     throw \Illuminate\Validation\ValidationException::withMessages([
-        //         'captcha' => ['Suspicious login attempt. Please try again.'],
-        //     ]);
-        // }
-
         $request->validate([
             $this->username() => 'required|string',
             'password' => 'required|string',
-            'g-recaptcha-response' => 'required',
-        ], [
-            'g-recaptcha-response.required' => 'Please tick "I\'m not a robot".',
         ]);
 
-        if (!RecaptchaService::verifyCheckbox($request->input('g-recaptcha-response'), $request->ip())) {
+        // Then verify reCAPTCHA
+        $verified = RecaptchaService::verify(
+            $request->input('g-recaptcha-response'),
+            'login',
+            $request->ip(),
+            0.7
+        );
+
+        if (!$verified) {
             throw \Illuminate\Validation\ValidationException::withMessages([
-                'captcha' => ['Captcha verification failed. Please try again.'],
+                'captcha' => ['Suspicious login attempt. Please try again.'],
             ]);
         }
+
+        // $request->validate([
+        //     $this->username() => 'required|string',
+        //     'password' => 'required|string',
+        //     'g-recaptcha-response' => 'required',
+        // ], [
+        //     'g-recaptcha-response.required' => 'Please tick "I\'m not a robot".',
+        // ]);
+
+        // if (!RecaptchaService::verifyCheckbox($request->input('g-recaptcha-response'), $request->ip())) {
+        //     throw \Illuminate\Validation\ValidationException::withMessages([
+        //         'captcha' => ['Captcha verification failed. Please try again.'],
+        //     ]);
+        // }
     }
 
     public function __construct()

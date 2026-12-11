@@ -7,22 +7,22 @@
         <img src="{{ asset('images/Ally-VA.png') }}" alt="Ally VA - Virtual Assistant Services logo" class="me-2" />
       </a> -->
 
-   
-@if(Auth::check())
-    {{-- Logged in: open the public home page in new tab --}}
-    <!-- <a href="{{ url('') }}" target="_blank" rel="noopener noreferrer"> -->
+
+      @if(Auth::check())
+      {{-- Logged in: open the public home page in new tab --}}
+      <!-- <a href="{{ url('') }}" target="_blank" rel="noopener noreferrer"> -->
+      <img src="{{ asset('images/Ally-VA.png') }}" alt="Ally VA - Virtual Assistant Services logo">
+      <!-- </a> -->
+      @else
+      {{-- Not logged in: open home page in same tab --}}
+      <a href="{{ url('') }}">
         <img src="{{ asset('images/Ally-VA.png') }}" alt="Ally VA - Virtual Assistant Services logo">
-    <!-- </a> -->
-@else
-    {{-- Not logged in: open home page in same tab --}}
-    <a href="{{ url('') }}">
-        <img src="{{ asset('images/Ally-VA.png') }}" alt="Ally VA - Virtual Assistant Services logo">
-    </a>
-@endif
+      </a>
+      @endif
 
       <div id="" class="d-block d-lg-none">
 
-<!-- @if(
+        <!-- @if(
     Auth::check() &&
     !isset($adminView) && (
         request()->is('dashboard') ||
@@ -47,9 +47,9 @@
           <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#authModal">
             Login</button>
         @endif -->
-  {{-- if user/admin logged in AND current page is home, hide button completely --}}
-  
-<!-- @if(Auth::check() && request()->is('home'))
+        {{-- if user/admin logged in AND current page is home, hide button completely --}}
+
+        <!-- @if(Auth::check() && request()->is('home'))
     
 @elseif(
     Auth::check() &&
@@ -81,7 +81,7 @@
       </div>
 
 
-     
+
 
       <!-- Auth Modal -->
       <div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authModalLabel" aria-hidden="true">
@@ -111,14 +111,14 @@
                 <form method="POST" action="{{ route('login') }}" class="vstack gap-3" id="loginForm" onsubmit="showLoader()">
                   @csrf
                   @if ($errors->any() && old('form_type') == 'login')
-    <div class="alert alert-danger">
-        <ul class="mb-0" >
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    </div>
-@endif
+                  <div class="alert alert-danger">
+                    <ul class="mb-0">
+                      @foreach ($errors->all() as $error)
+                      <li>{{ $error }}</li>
+                      @endforeach
+                    </ul>
+                  </div>
+                  @endif
                   <div class="input-group">
                     <span class="input-group-text">
                       <i class="ri-user-fill"></i>
@@ -159,14 +159,14 @@
                     <div class="col-xl-7 d-flex align-items-center justify-content-start justify-content-xl-end">
 
                       @if (Route::has('password.request'))
-                        <a class="btn btn-link" href="{{ route('password.request') }}">
-                          {{ __('Forgot Your Password?') }}
-                        </a>
+                      <a class="btn btn-link" href="{{ route('password.request') }}">
+                        {{ __('Forgot Your Password?') }}
+                      </a>
                       @endif
                     </div>
 
-                    <!-- <input type="hidden" name="g-recaptcha-response" id="login-recaptcha"> -->
-                     <div class="my-2 d-flex justify-content-center"><div id="login-recaptcha-box"></div></div>
+                    <input type="hidden" name="g-recaptcha-response" id="login-recaptcha">
+
 
                   </div>
                   <!-- <button type="submit" class="btn btn-dark w-100">
@@ -188,30 +188,32 @@
     </script>
                     Sign In
                   </button> -->
-             <button type="submit" class="btn btn-dark w-100 " id="loginBtn">
-    <span class="btn-text">Sign In</span>
-    <img src="{{ asset('images/ally-loader_yellow.gif') }}"
-         id="loginLoader"
-         class="loader-gif"
-         style="display:none;"
-         alt="Processing your request">
-</button>
+                  <button type="submit" class="btn btn-dark w-100 " id="loginBtn">
+                    <span class="btn-text">Sign In</span>
+                    <img src="{{ asset('images/ally-loader_yellow.gif') }}"
+                      id="loginLoader"
+                      class="loader-gif"
+                      style="display:none;"
+                      alt="Processing your request">
+                  </button>
                 </form>
-<!-- <script>
-document.getElementById("loginForm").addEventListener("submit", function(e) {
-    e.preventDefault();
+                <script>
+                  document.getElementById("loginForm").addEventListener("submit", function(e) {
+                    e.preventDefault();
 
-    grecaptcha.execute("{{ config('recaptcha.site_key') }}", { action: 'login' })
-        .then(function(token) {
+                    grecaptcha.execute("{{ config('recaptcha.site_key') }}", {
+                        action: 'login'
+                      })
+                      .then(function(token) {
 
-            document.getElementById("login-recaptcha").value = token;
+                        document.getElementById("login-recaptcha").value = token;
 
-            document.querySelector("#loginBtn .btn-text").style.display = "none";
-            document.getElementById("loginLoader").style.display = "inline";             
-            e.target.submit();
-        });
-});
-</script> -->
+                        document.querySelector("#loginBtn .btn-text").style.display = "none";
+                        document.getElementById("loginLoader").style.display = "inline";
+                        e.target.submit();
+                      });
+                  });
+                </script>
                 <!-- <script>
 document.getElementById("loginForm").addEventListener("submit", function(e) {
     e.preventDefault();
@@ -230,14 +232,14 @@ document.getElementById("loginForm").addEventListener("submit", function(e) {
                 <form method="POST" action="{{ route('register') }}" class="vstack gap-3" id="signupForm" novalidate>
                   @csrf
                   @if ($errors->any() && old('form_type') == 'signup')
-    <div class="alert alert-danger">
-        <ul class="mb-0">
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    </div>
-@endif
+                  <div class="alert alert-danger">
+                    <ul class="mb-0">
+                      @foreach ($errors->all() as $error)
+                      <li>{{ $error }}</li>
+                      @endforeach
+                    </ul>
+                  </div>
+                  @endif
                   <!-- Full Name -->
                   <div class="input-group">
                     <span class="input-group-text">
@@ -316,12 +318,14 @@ document.getElementById("loginForm").addEventListener("submit", function(e) {
 
                   <!-- Google reCAPTCHA Checkbox -->
                   <!-- reCAPTCHA Wrapper -->
-                  {{-- <div class="my-2 d-flex justify-content-center">
+                  <!-- {{-- <div class="my-2 d-flex justify-content-center">
                     <div class="recaptcha-wrapper">
                       <div class="g-recaptcha" data-sitekey="YOUR_SITE_KEY"></div>
                     </div>
-                  </div> --}}
-
+                  </div> --}} -->
+                  <div class="my-2 d-flex justify-content-center">
+                    <div id="signup-recaptcha-box"></div>
+                  </div>
                   <!-- Button -->
                   <!-- <button type="submit" class="btn btn-dark w-100">
                     <div id="globalLoader" style="
@@ -343,76 +347,76 @@ document.getElementById("loginForm").addEventListener("submit", function(e) {
                     Create Account
                   </button> -->
                   <button type="submit" class="btn btn-dark w-100" id="signupBtn">
-    <span class="btn-text ">Create Account</span>
-    <img src="{{ asset('images/ally-loader_yellow.gif') }}" 
-    class="loader-gif"
-         id="signupLoader"
-         style="display:none;"
-         alt="Processing your request">
-</button>
+                    <span class="btn-text ">Create Account</span>
+                    <img src="{{ asset('images/ally-loader_yellow.gif') }}"
+                      class="loader-gif"
+                      id="signupLoader"
+                      style="display:none;"
+                      alt="Processing your request">
+                  </button>
                 </form>
               </div>
             </div>
           </div>
         </div>
       </div>
-     
-<script>
-document.addEventListener("DOMContentLoaded", function () {
 
-    const form = document.getElementById("signupForm");
-    const loader = document.getElementById("signupLoader");
-    const text = document.querySelector("#signupBtn .btn-text");
+      <script>
+        document.addEventListener("DOMContentLoaded", function() {
 
-    form.addEventListener("submit", function (e) {
+          const form = document.getElementById("signupForm");
+          const loader = document.getElementById("signupLoader");
+          const text = document.querySelector("#signupBtn .btn-text");
 
-        const password = document.getElementById("signupPassword").value;
-        const confirmPassword = document.getElementById("password-confirm").value;
+          form.addEventListener("submit", function(e) {
 
-        if (password !== confirmPassword) {
-            e.preventDefault();
-            return; // nothing happens
-        }
+            const password = document.getElementById("signupPassword").value;
+            const confirmPassword = document.getElementById("password-confirm").value;
 
-        text.style.display = "none";
-        loader.style.display = "inline";
+            if (password !== confirmPassword) {
+              e.preventDefault();
+              return; // nothing happens
+            }
 
-    });
+            text.style.display = "none";
+            loader.style.display = "inline";
 
-});
-</script>
+          });
+
+        });
+      </script>
 
       <!-- Mobile toggle -->
-       <div id="" class="d-block d-lg-none"> 
-@if(Auth::check() && request()->is('home'))
-    
-@elseif(
-    Auth::check() &&
-    !request()->is('admin/users/*/dashboard') &&
-    !isset($adminView) && (
+      <div id="" class="d-block d-lg-none">
+        @if(Auth::check() && request()->is('home'))
+
+        @elseif(
+        Auth::check() &&
+        !request()->is('admin/users/*/dashboard') &&
+        !isset($adminView) && (
         request()->is('dashboard') ||
         request()->is('user/*') ||
         request()->is('admin') ||
         request()->is('admin/*') ||
         (request()->is('blogs*') && !request()->is('blogs/show-detail/*'))
-    )
-)
-    <button type="button" class="btn btn-primary px-4 login-logout-btn-lougout">
-        <a class="text-white px-6" style="text-decoration: none" href="{{ route('logout') }}"
-           onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+        )
+        )
+        <button type="button" class="btn btn-primary px-4 login-logout-btn-lougout">
+          <a class="text-white px-6" style="text-decoration: none" href="{{ route('logout') }}"
+            onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
             Log Out
-        </a>
-    </button>
+          </a>
+        </button>
 
-    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-        @csrf
-    </form>
+        <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+          @csrf
+        </form>
 
-@elseif(!Auth::check())
-    <button type="button" class="btn btn-primary login-logout-btn" data-bs-toggle="modal" data-bs-target="#authModal">
-        Login
-    </button>
-@endif
+        @elseif(!Auth::check())
+        <button type="button" class="btn btn-primary login-logout-btn" data-bs-toggle="modal" data-bs-target="#authModal">
+          Login
+        </button>
+        @endif
       </div>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
         <span class="navbar-toggler-icon"></span>
@@ -605,85 +609,85 @@ document.addEventListener("DOMContentLoaded", function () {
           @endif
 
         </ul> -->
-@php
-  use App\Models\Blog;
-@endphp
+        @php
+        use App\Models\Blog;
+        @endphp
 
         <ul class="navbar-nav ms-auto align-items-lg-center">
 
           {{-- 🌐 Public Navbar: visible on public pages --}}
           @if(
-              request()->is('/') ||
-              request()->is('home') ||
-              request()->is('about') ||
-              request()->is('services') ||
-              request()->is('pricing') ||
-              request()->is('insights') ||
-              request()->is('contact') ||
-              request()->is('website-development') ||
-              request()->is('administrative-support') ||
-              request()->is('operations-oversight') ||
-              request()->is('ecommerce-services') ||
-              request()->is('crm-bookkeeping') ||
-              request()->is('social-media-management') ||
-              request()->is('essential-seo') ||
-              request()->is('graphic-design') ||
-              request()->is('it-solutions') ||
-              request()->is('privacy') ||
-              request()->is('login') ||
-              request()->is('register') ||
-              request()->is('inquerySave') ||
-              request()->is('blogs/*') ||
-              request()->is('password/reset') ||
-              request()->is('password/reset/*') ||
-              (
-                 request()->segment(1) &&
-        Blog::where('slug', request()->segment(1))->exists()
-              )
-              )
-            <li class="nav-item text-primary">
-              <a class="nav-link" href="{{ url('/') }}">Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{{ url('/about') }}">About</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{{ url('/services') }}">Services</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{{ url('/pricing') }}">Pricing</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{{ url('/insights') }}">Insights</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{{ url('/contact') }}">Contact</a>
-            </li>
+          request()->is('/') ||
+          request()->is('home') ||
+          request()->is('about') ||
+          request()->is('services') ||
+          request()->is('pricing') ||
+          request()->is('insights') ||
+          request()->is('contact') ||
+          request()->is('website-development') ||
+          request()->is('administrative-support') ||
+          request()->is('operations-oversight') ||
+          request()->is('ecommerce-services') ||
+          request()->is('crm-bookkeeping') ||
+          request()->is('social-media-management') ||
+          request()->is('essential-seo') ||
+          request()->is('graphic-design') ||
+          request()->is('it-solutions') ||
+          request()->is('privacy') ||
+          request()->is('login') ||
+          request()->is('register') ||
+          request()->is('inquerySave') ||
+          request()->is('blogs/*') ||
+          request()->is('password/reset') ||
+          request()->is('password/reset/*') ||
+          (
+          request()->segment(1) &&
+          Blog::where('slug', request()->segment(1))->exists()
+          )
+          )
+          <li class="nav-item text-primary">
+            <a class="nav-link" href="{{ url('/') }}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url('/about') }}">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url('/services') }}">Services</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url('/pricing') }}">Pricing</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url('/insights') }}">Insights</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url('/contact') }}">Contact</a>
+          </li>
 
-            @guest
-              <li class="nav-item ms-lg-3 d-none d-lg-block">
-                <button type="button" class="btn btn-primary px-4" data-bs-toggle="modal" data-bs-target="#authModal">
-                  Login
-                </button>
-              </li>
-            @endguest
+          @guest
+          <li class="nav-item ms-lg-3 d-none d-lg-block">
+            <button type="button" class="btn btn-primary px-4" data-bs-toggle="modal" data-bs-target="#authModal">
+              Login
+            </button>
+          </li>
+          @endguest
           @endif
 
 
           @if(isset($adminView) && $adminView === true && Auth::check() && auth()->user()->hasRole('super_admin'))
-            <li class="nav-item text-primary">
-              <a class="nav-link" href="{{ route('admin.users.dashboard', $userId) }}">Dashboard</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{{ route('users.tasks.index', $userId) }}">Task History</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link"
-                href="{{ route('users.userprofile.edit', ['user' => $userId, 'userprofile' => $userId]) }}">
-                My Profile
-              </a>
-            </li>
-            <!-- <li class="nav-item ms-lg-3 d-none d-lg-block">
+          <li class="nav-item text-primary">
+            <a class="nav-link" href="{{ route('admin.users.dashboard', $userId) }}">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ route('users.tasks.index', $userId) }}">Task History</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link"
+              href="{{ route('users.userprofile.edit', ['user' => $userId, 'userprofile' => $userId]) }}">
+              My Profile
+            </a>
+          </li>
+          <!-- <li class="nav-item ms-lg-3 d-none d-lg-block">
                                                           @if(!(Auth::check() && Auth::user()->is_admin && request()->routeIs('admin.users.dashboard')))
                                                             <button type="button" class="btn btn-primary px-4">
                                                               <a class="text-white px-6" style="text-decoration: none" href="{{ route('logout') }}"
@@ -696,19 +700,19 @@ document.addEventListener("DOMContentLoaded", function () {
                                                             </form>
                                                           @endif
                                                         </li> -->
-            <li class="nav-item ms-lg-3 d-none d-lg-block">
-              @if(!((isset($adminView) && $adminView === true) && auth()->user()->hasRole('super_admin')))
-                <button type="button" class="btn btn-primary px-4">
-                  <a class="text-white px-6" style="text-decoration: none" href="{{ route('logout') }}"
-                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                    Log Out
-                  </a>
-                </button>
-                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                  @csrf
-                </form>
-              @endif
-            </li>
+          <li class="nav-item ms-lg-3 d-none d-lg-block">
+            @if(!((isset($adminView) && $adminView === true) && auth()->user()->hasRole('super_admin')))
+            <button type="button" class="btn btn-primary px-4">
+              <a class="text-white px-6" style="text-decoration: none" href="{{ route('logout') }}"
+                onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                Log Out
+              </a>
+            </button>
+            <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+              @csrf
+            </form>
+            @endif
+          </li>
 
 
           @endif
@@ -716,52 +720,52 @@ document.addEventListener("DOMContentLoaded", function () {
 
           {{-- 🧑‍💼 Logged-in user / admin dashboard navbar --}}
           @if(
-              Auth::check() &&
-              !isset($adminView) && (
-                request()->is('dashboard') ||
-                request()->is('user/*') ||
-                (request()->is('blogs*') && !request()->is('blogs/*')) ||
-                request()->is('admin/*')
-              )
-            )
-            {{-- Normal user --}}
-            @role('user')
-            <li class="nav-item text-primary">
-              <a class="nav-link" href="{{ url('/dashboard') }}">Dashboard</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{{ route('user.showTaskHistory', auth()->user()->id) }}">Task History</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{{ route('user.edit', auth()->user()->id) }}">My Profile</a>
-            </li>
-            @endrole
+          Auth::check() &&
+          !isset($adminView) && (
+          request()->is('dashboard') ||
+          request()->is('user/*') ||
+          (request()->is('blogs*') && !request()->is('blogs/*')) ||
+          request()->is('admin/*')
+          )
+          )
+          {{-- Normal user --}}
+          @role('user')
+          <li class="nav-item text-primary">
+            <a class="nav-link" href="{{ url('/dashboard') }}">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ route('user.showTaskHistory', auth()->user()->id) }}">Task History</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ route('user.edit', auth()->user()->id) }}">My Profile</a>
+          </li>
+          @endrole
 
-            {{-- Super Admin (own dashboard) --}}
-            @if(auth()->user()->hasRole('super_admin'))
-              <li class="nav-item text-primary">
-                <a class="nav-link" href="{{ url('/dashboard') }}">Dashboard</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="{{ route('blogs.index') }}">Insights</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="{{ route('user.edit', auth()->user()->id) }}">My Profile</a>
-              </li>
-            @endif
+          {{-- Super Admin (own dashboard) --}}
+          @if(auth()->user()->hasRole('super_admin'))
+          <li class="nav-item text-primary">
+            <a class="nav-link" href="{{ url('/dashboard') }}">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ route('blogs.index') }}">Insights</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ route('user.edit', auth()->user()->id) }}">My Profile</a>
+          </li>
+          @endif
 
-            {{-- Logout --}}
-            <li class="nav-item ms-lg-3 d-none d-lg-block">
-              <button type="button" class="btn btn-primary px-4">
-                <a class="text-white px-6" style="text-decoration: none" href="{{ route('logout') }}"
-                  onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                  Log Out
-                </a>
-              </button>
-              <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                @csrf
-              </form>
-            </li>
+          {{-- Logout --}}
+          <li class="nav-item ms-lg-3 d-none d-lg-block">
+            <button type="button" class="btn btn-primary px-4">
+              <a class="text-white px-6" style="text-decoration: none" href="{{ route('logout') }}"
+                onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                Log Out
+              </a>
+            </button>
+            <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+              @csrf
+            </form>
+          </li>
           @endif
 
         </ul>
@@ -823,98 +827,98 @@ document.addEventListener("DOMContentLoaded", function () {
     @endif
   @endguest -->
 
-@php
+  @php
   $publicPages = [
-    '/', 'about', 'services', 'pricing',
-    'insights', 'contact', 'login', 'inquerySave'
+  '/', 'about', 'services', 'pricing',
+  'insights', 'contact', 'login', 'inquerySave'
   ];
 
   $currentPath = Request::path(); // e.g. "qqqqqq"
   $isSingleSlugBlog =
-      !in_array($currentPath, $publicPages) &&
-      !Request::is('admin*') &&
-      !Request::is('user*') &&
-      !Request::is('dashboard') &&
-      substr_count($currentPath, '/') === 0;
-@endphp
+  !in_array($currentPath, $publicPages) &&
+  !Request::is('admin*') &&
+  !Request::is('user*') &&
+  !Request::is('dashboard') &&
+  substr_count($currentPath, '/') === 0;
+  @endphp
   @guest
 
   @else
-    @php
-      // Define the routes where the section should be hidden
-      $hiddenRoutes = ['/', 'about', 'services', 'pricing', 'insights', 'contact', 'inquerySave', 'administrative-support'];
-    @endphp
+  @php
+  // Define the routes where the section should be hidden
+  $hiddenRoutes = ['/', 'about', 'services', 'pricing', 'insights', 'contact', 'inquerySave', 'administrative-support'];
+  @endphp
 
-    {{-- Show this section only if the current route is NOT in the hidden list --}}
-     @if(!in_array(Request::path(), $hiddenRoutes) && !$isSingleSlugBlog)
-      @if(!isset($adminView) && auth()->user()->hasRole('super_admin') && !Request::is('blogs/*'))
-        <div class="inner-page-header">
-          <div class="container">
-            <div class="top-view admin-view">
-              <h1 class="fw-bold">ॐ गं गणपतये नमः</h1>
-            </div>
-          </div>
-        </div>
-      @endif
+  {{-- Show this section only if the current route is NOT in the hidden list --}}
+  @if(!in_array(Request::path(), $hiddenRoutes) && !$isSingleSlugBlog)
+  @if(!isset($adminView) && auth()->user()->hasRole('super_admin') && !Request::is('blogs/*'))
+  <div class="inner-page-header">
+    <div class="container">
+      <div class="top-view admin-view">
+        <h1 class="fw-bold">ॐ गं गणपतये नमः</h1>
+      </div>
+    </div>
+  </div>
+  @endif
 
-      @role('user')
-      @if(Auth::check())
-        @php
-          $userRemainHours = \App\Models\UserHour::where('user_id', Auth::id())->first();
-        @endphp
+  @role('user')
+  @if(Auth::check())
+  @php
+  $userRemainHours = \App\Models\UserHour::where('user_id', Auth::id())->first();
+  @endphp
 
-        <div class="inner-page-header">
-          <div class="container">
-            <div class="top-view">
-              <!-- <h1 class="fw-bold">
+  <div class="inner-page-header">
+    <div class="container">
+      <div class="top-view">
+        <!-- <h1 class="fw-bold">
                 Remaining Hours:
                 {{ ($userRemainHours && $userRemainHours->hours != 0) ? str_pad($userRemainHours->hours, 2, '0', STR_PAD_LEFT) : '00' }}
                 hr
                 {{ ($userRemainHours && $userRemainHours->minutes != 0) ? str_pad($userRemainHours->minutes, 2, '0', STR_PAD_LEFT) : '00' }}
                 min
               </h1> -->
-                            <h1 class="fw-bold">
-    Remaining Hours:
-    {{ $userRemainHours->hours ?? 0 }} hr
-    {{ $userRemainHours->minutes ?? 0}} min
-</h1>
+        <h1 class="fw-bold">
+          Remaining Hours:
+          {{ $userRemainHours->hours ?? 0 }} hr
+          {{ $userRemainHours->minutes ?? 0}} min
+        </h1>
 
-            </div>
-          </div>
-        </div>
-      @endif
-      @endrole
+      </div>
+    </div>
+  </div>
+  @endif
+  @endrole
 
-      @if(isset($adminView) && auth()->user()->hasRole('super_admin') && $adminView === true)
-        @php
-          $userRemainHours = \App\Models\UserHour::where('user_id', $userId)->first();
-        @endphp
-        <div class="inner-page-header">
-          <div class="container">
-            <div class="top-view">
-              <!-- <h1 class="fw-bold">
+  @if(isset($adminView) && auth()->user()->hasRole('super_admin') && $adminView === true)
+  @php
+  $userRemainHours = \App\Models\UserHour::where('user_id', $userId)->first();
+  @endphp
+  <div class="inner-page-header">
+    <div class="container">
+      <div class="top-view">
+        <!-- <h1 class="fw-bold">
                 Remaining Hours:
                 {{ ($userRemainHours && $userRemainHours->hours != 0) ? str_pad($userRemainHours->hours, 2, '0', STR_PAD_LEFT) : '00' }}
                 hr
                 {{ ($userRemainHours && $userRemainHours->minutes != 0) ? str_pad($userRemainHours->minutes, 2, '0', STR_PAD_LEFT) : '00' }}
                 min
               </h1> -->
-                            <h1 class="fw-bold">
-    Remaining Hours:
-    {{ $userRemainHours->hours ?? 0 }} hr
-    {{ $userRemainHours->minutes ?? 0}} min
-</h1>
-            </div>
-          </div>
-        </div>
-      @endif
-    @endif
+        <h1 class="fw-bold">
+          Remaining Hours:
+          {{ $userRemainHours->hours ?? 0 }} hr
+          {{ $userRemainHours->minutes ?? 0}} min
+        </h1>
+      </div>
+    </div>
+  </div>
+  @endif
+  @endif
   @endguest
 
 </section>
 
 <script>
-  document.getElementById("signupForm").addEventListener("submit", function (e) {
+  document.getElementById("signupForm").addEventListener("submit", function(e) {
     let password = document.getElementById("signupPassword").value.trim();
     let confirmPassword = document.getElementById("password-confirm").value.trim();
 
@@ -1003,22 +1007,22 @@ document.addEventListener("DOMContentLoaded", function () {
 @endif -->
 
 @if ($errors->any())
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
 
-      if (window.location.pathname.startsWith("/password/reset")) {
-        return;
-      }
+    if (window.location.pathname.startsWith("/password/reset")) {
+      return;
+    }
 
-      var authModal = new bootstrap.Modal(document.getElementById('authModal'));
-      authModal.show();
+    var authModal = new bootstrap.Modal(document.getElementById('authModal'));
+    authModal.show();
 
-      let formType = "{{ old('form_type') }}";
-      if (formType === "signup") {
-        document.getElementById('signup-tab').click();
-      } else {
-        document.getElementById('login-tab').click();
-      }
-    });
-  </script>
+    let formType = "{{ old('form_type') }}";
+    if (formType === "signup") {
+      document.getElementById('signup-tab').click();
+    } else {
+      document.getElementById('login-tab').click();
+    }
+  });
+</script>
 @endif

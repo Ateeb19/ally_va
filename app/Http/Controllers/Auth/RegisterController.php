@@ -13,6 +13,7 @@ use App\Mail\WelcomeMail;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\AdminUserRegisteredMail;
 use Illuminate\Http\Request;
+use App\Services\RecaptchaService;
 
 class RegisterController extends Controller
 {
@@ -52,6 +53,15 @@ class RegisterController extends Controller
      * @param  array  $data
      * @return \Illuminate\Contracts\Validation\Validator
      */
+    // protected function validator(array $data)
+    // {
+    //     return Validator::make($data, [
+    //         'name' => ['required', 'string', 'max:255'],
+    //         'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+    //         'phone' => ['required', 'string', 'max:20'],
+    //         'password' => ['required', 'string', 'min:8', 'confirmed'],
+    //     ]);
+    // }
     protected function validator(array $data)
     {
         return Validator::make($data, [
@@ -59,9 +69,19 @@ class RegisterController extends Controller
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'phone' => ['required', 'string', 'max:20'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'g-recaptcha-response' => [
+                'bail',
+                'required',
+                function ($attribute, $value, $fail) {
+                    if (!RecaptchaService::verifyCheckbox($value, request()->ip())) {
+                        $fail('Captcha verification failed. Please try again.');
+                    }
+                },
+            ],
+        ], [
+            'g-recaptcha-response.required' => 'Please tick "I\'m not a robot".',
         ]);
     }
-
     /**
      * Create a new user instance after a valid registration.
      *
