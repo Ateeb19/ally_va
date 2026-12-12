@@ -255,22 +255,22 @@
     </script>
  -->
     <script>
-    document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function() {
 
-        @if(
-            $errors->any() &&
-            Auth::guest() &&
-            !Request::is('password/reset') &&
-            !Request::is('password/reset/*') &&
-            !Request::is('dashboard') &&
-            !Request::is('dashboard/*')
-        )
+            @if(
+                $errors -> any() &&
+                Auth::guest() &&
+                !Request::is('password/reset') &&
+                !Request::is('password/reset/*') &&
+                !Request::is('dashboard') &&
+                !Request::is('dashboard/*')
+            )
             let authModal = new bootstrap.Modal(document.getElementById('authModal'));
             authModal.show();
-        @endif
+            @endif
 
-    });
-</script>
+        });
+    </script>
 
 
     <!-- <script>
@@ -386,7 +386,7 @@ document.addEventListener("DOMContentLoaded", function () {
             updateRangeBackground();
         }
     </script>
-   <script>
+    <!-- <script>
     function renderSignupCaptchas() {
         ['signup-recaptcha-box', 'register-recaptcha-box'].forEach(function (id) {
             var el = document.getElementById(id);
@@ -394,7 +394,18 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
     </script>
-    <script src="https://www.google.com/recaptcha/api.js?render={{ config('recaptcha.site_key') }}&onload=renderSignupCaptchas"></script>
+    <script src="https://www.google.com/recaptcha/api.js?render={{ config('recaptcha.site_key') }}&onload=renderSignupCaptchas"></script> -->
+    <script>
+        function renderCaptchas() {
+            ['signup-recaptcha-box', 'register-recaptcha-box', 'contact-recaptcha-box'].forEach(function(id) {
+                var el = document.getElementById(id);
+                if (el) grecaptcha.render(el, {
+                    sitekey: "{{ config('recaptcha.v2_site_key') }}"
+                });
+            });
+        }
+    </script>
+    <script src="https://www.google.com/recaptcha/api.js?onload=renderCaptchas&render=explicit" async defer></script>
     <script src="https://www.google.com/recaptcha/api.js?render={{ config('recaptcha.site_key') }}"></script>
     <!-- Global Loader -->
     <!-- <div id="globalLoader" style="

@@ -114,26 +114,48 @@ class HomeController extends Controller
 
     public function InquirySave(Request $request)
     {
-        $verified = RecaptchaService::verify(
-            $request->input('g-recaptcha-response'),
-            'contact',
-            $request->ip(),
-            0.5
-        );
+        // $verified = RecaptchaService::verify(
+        //     $request->input('g-recaptcha-response'),
+        //     'contact',
+        //     $request->ip(),
+        //     0.5
+        // );
 
-        if (!$verified) {
-            return back()
-                ->withErrors(['captcha' => 'Bot detected. Please try again.'])
-                ->withInput();
-        }
+        // if (!$verified) {
+        //     return back()
+        //         ->withErrors(['captcha' => 'Bot detected. Please try again.'])
+        //         ->withInput();
+        // }
 
+
+
+        // $data = $request->validate([
+        //     'full_name' => 'required|string|max:255',
+        //     'email' => 'required|email',
+        //     'company_name' => 'nullable|string|max:255',
+        //     'phone' => 'nullable|string|max:20',
+        //     'project_desc' => 'required|string',
+        // ]);
         $data = $request->validate([
             'full_name' => 'required|string|max:255',
             'email' => 'required|email',
             'company_name' => 'nullable|string|max:255',
             'phone' => 'nullable|string|max:20',
             'project_desc' => 'required|string',
+            'g-recaptcha-response' => [
+                'bail',
+                'required',
+                function ($attribute, $value, $fail) {
+                    if (!RecaptchaService::verifyCheckbox($value, request()->ip())) {
+                        $fail('Captcha verification failed. Please try again.');
+                    }
+                },
+            ],
+        ], [
+            'g-recaptcha-response.required' => 'Please tick "I\'m not a robot".',
         ]);
+
+        unset($data['g-recaptcha-response']);
 
         $superAdmin = User::role('super_admin')->first();
 
